@@ -124,6 +124,23 @@
         <p class="privacy-note"><span aria-hidden="true">◈</span> <span data-i18n="privacy">No server. No API key. Your input stays on your device.</span></p>
       </section>
     </section>
+    <section class="assistant-panel" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <div>
+          <p class="eyebrow" data-i18n="assistantEyebrow">DESIGN ASSISTANT / 01</p>
+          <h2 id="assistant-title" data-i18n="assistantTitle">Brief review</h2>
+          <p class="assistant-description" data-i18n="assistantIntro">Check your project brief before moving into design.</p>
+        </div>
+        <span class="assistant-status" data-i18n="localAssistantBadge">LOCAL CHECK · NO AI</span>
+      </div>
+      <div class="assistant-actions">
+        <button id="analyze-brief" class="secondary-button" type="button" data-i18n="analyzeBrief">Review my brief</button>
+        <p data-i18n="assistantPrivacy">This first review runs in your browser. No project data is sent anywhere.</p>
+      </div>
+      <div id="assistant-result" class="assistant-result" aria-live="polite">
+        <p class="assistant-placeholder" data-i18n="assistantEmpty">Your review and next-step suggestions will appear here.</p>
+      </div>
+    </section>
     <footer><span>© SUNDIZ — BRIEFMATE</span><span data-i18n="footer">An open-source experiment for better creative collaboration.</span></footer>
   </main>
 </body>
