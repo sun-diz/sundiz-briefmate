@@ -18,7 +18,7 @@ const translations = {
     styleLabel:"Style / references",stylePlaceholder:"Minimal, bold, editorial...",
     deadlineLabel:"Deadline",constraintsLabel:"Constraints / must-haves",
     constraintsPlaceholder:"Budget, formats, brand rules, things to avoid...",
-    assistantEyebrow:"DESIGN ASSISTANT / 01",assistantTitle:"Brief review",assistantIntro:"Check your project brief before moving into design.",localAssistantBadge:"LOCAL CHECK · NO AI",analyzeBrief:"Review my brief",assistantPrivacy:"This first review runs in your browser. No project data is sent anywhere.",assistantEmpty:"Your review and next-step suggestions will appear here.",reviewComplete:"Review complete",reviewMissing:"Information to clarify",reviewReady:"Your brief contains the main project details. You can move on to concept development.",reviewStart:"Add at least a project name and a description of the task to get a useful review.",reviewNext:"Suggested next steps",reviewAskAudience:"Who exactly should this design reach?",reviewAskGoal:"What should change after the audience sees the design?",reviewAskDeliverables:"Which final files and formats does the client expect?",reviewAskStyle:"Which visual references or styles should guide the work?",reviewAskDeadline:"When does the client need the final files?",reviewAskConstraints:"Are there budget, format, brand or production restrictions?",reviewAskClient:"Who approves the work and provides feedback?",reviewAskTask:"What exactly needs to be designed, and where will it be used?",reviewAskProject:"What is the project called?",reviewPastDeadline:"The deadline is in the past. Confirm whether it is correct.",reviewAllGood:"No obvious missing fields were found. Confirm the details with the client before starting.",
+    assistantEyebrow:"DESIGN ASSISTANT / 01",assistantTitle:"Brief review",assistantIntro:"Check your project brief before moving into design.",localAssistantBadge:"LOCAL CHECK · NO AI",aiAssistantBadge:"AI ASSISTANT · CONNECTED",analyzeBrief:"Review my brief",aiAnalyzeBrief:"Review with AI",assistantPrivacy:"This first review runs in your browser. No project data is sent anywhere.",aiAssistantPrivacy:"Your brief is sent to the SUNDIZ Briefmate server and OpenAI for analysis. Do not include confidential client data.",aiTokenLabel:"Private assistant access token",saveToken:"Save token",tokenNotSaved:"The token is stored only in this browser.",tokenSaved:"Private token saved in this browser.",tokenMissing:"Add your private access token to use the AI assistant.",assistantEmpty:"Your review and next-step suggestions will appear here.",aiLoading:"The AI assistant is reviewing your brief…",aiError:"The AI assistant could not complete the review. Please try again.",aiResultTitle:"AI review",aiSummary:"Summary",aiMissing:"Missing information",aiQuestions:"Questions for the client",aiDirections:"Creative directions",aiRisks:"Risks and conflicts",aiNext:"Next steps",reviewComplete:"Review complete",reviewMissing:"Information to clarify",reviewReady:"Your brief contains the main project details. You can move on to concept development.",reviewStart:"Add at least a project name and a description of the task to get a useful review.",reviewNext:"Suggested next steps",reviewAskAudience:"Who exactly should this design reach?",reviewAskGoal:"What should change after the audience sees the design?",reviewAskDeliverables:"Which final files and formats does the client expect?",reviewAskStyle:"Which visual references or styles should guide the work?",reviewAskDeadline:"When does the client need the final files?",reviewAskConstraints:"Are there budget, format, brand or production restrictions?",reviewAskClient:"Who approves the work and provides feedback?",reviewAskTask:"What exactly needs to be designed, and where will it be used?",reviewAskProject:"What is the project called?",reviewPastDeadline:"The deadline is in the past. Confirm whether it is correct.",reviewAllGood:"No obvious missing fields were found. Confirm the details with the client before starting.",
     generate:"Build my brief",formFootnote:"You can edit the result before copying it.",
     previewEyebrow:"LIVE OUTPUT",previewTitle:"Your design brief",draftTag:"DRAFT",
     emptyTitle:"Your brief will appear here.",emptyText:"Add the project details and build your first structured brief.",
@@ -46,7 +46,7 @@ const translations = {
     styleLabel:"Стиль / референсы",stylePlaceholder:"Минимализм, яркий стиль, журнальная эстетика...",
     deadlineLabel:"Срок сдачи",constraintsLabel:"Ограничения и обязательные требования",
     constraintsPlaceholder:"Бюджет, форматы, правила бренда, чего избегать...",
-    assistantEyebrow:"ПОМОЩНИК ДИЗАЙНЕРА / 01",assistantTitle:"Проверка брифа",assistantIntro:"Проверьте вводные проекта перед началом дизайна.",localAssistantBadge:"ЛОКАЛЬНАЯ ПРОВЕРКА · БЕЗ ИИ",analyzeBrief:"Проверить бриф",assistantPrivacy:"Первая проверка работает прямо в браузере. Данные проекта никуда не отправляются.",assistantEmpty:"Здесь появятся результаты проверки и следующие шаги.",reviewComplete:"Проверка завершена",reviewMissing:"Что нужно уточнить",reviewReady:"В брифе есть основные данные проекта. Можно переходить к разработке концепции.",reviewStart:"Добавьте хотя бы название проекта и описание задачи, чтобы получить полезную проверку.",reviewNext:"Рекомендуемые следующие шаги",reviewAskAudience:"На кого именно должен быть рассчитан дизайн?",reviewAskGoal:"Что должно измениться после того, как аудитория увидит дизайн?",reviewAskDeliverables:"Какие итоговые файлы и форматы ждёт клиент?",reviewAskStyle:"Какие визуальные референсы или стили должны направлять работу?",reviewAskDeadline:"Когда клиенту нужны финальные материалы?",reviewAskConstraints:"Есть ли ограничения по бюджету, форматам, бренду или производству?",reviewAskClient:"Кто согласовывает работу и даёт обратную связь?",reviewAskTask:"Что именно нужно разработать и где будет использоваться результат?",reviewAskProject:"Как называется проект?",reviewPastDeadline:"Срок сдачи уже прошёл. Проверьте, правильно ли указана дата.",reviewAllGood:"Явных пропусков не обнаружено. Перед стартом всё равно подтвердите детали с клиентом.",
+    assistantEyebrow:"ПОМОЩНИК ДИЗАЙНЕРА / 01",assistantTitle:"Проверка брифа",assistantIntro:"Проверьте вводные проекта перед началом дизайна.",localAssistantBadge:"ЛОКАЛЬНАЯ ПРОВЕРКА · БЕЗ ИИ",aiAssistantBadge:"ИИ-ПОМОЩНИК · ПОДКЛЮЧЁН",analyzeBrief:"Проверить бриф",aiAnalyzeBrief:"Проверить с ИИ",assistantPrivacy:"Первая проверка работает прямо в браузере. Данные проекта никуда не отправляются.",aiAssistantPrivacy:"Бриф отправляется на сервер SUNDIZ Briefmate и в OpenAI для анализа. Не добавляйте конфиденциальные данные клиентов.",aiTokenLabel:"Личный токен доступа к помощнику",saveToken:"Сохранить токен",tokenNotSaved:"Токен хранится только в этом браузере.",tokenSaved:"Личный токен сохранён в этом браузере.",tokenMissing:"Добавьте личный токен доступа, чтобы использовать ИИ-помощника.",assistantEmpty:"Здесь появятся результаты проверки и следующие шаги.",aiLoading:"ИИ-помощник анализирует ваш бриф…",aiError:"Не удалось выполнить ИИ-проверку. Попробуйте ещё раз.",aiResultTitle:"Анализ ИИ-помощника",aiSummary:"Краткий вывод",aiMissing:"Что не хватает",aiQuestions:"Вопросы клиенту",aiDirections:"Творческие направления",aiRisks:"Риски и противоречия",aiNext:"Следующие шаги",reviewComplete:"Проверка завершена",reviewMissing:"Что нужно уточнить",reviewReady:"В брифе есть основные данные проекта. Можно переходить к разработке концепции.",reviewStart:"Добавьте хотя бы название проекта и описание задачи, чтобы получить полезную проверку.",reviewNext:"Рекомендуемые следующие шаги",reviewAskAudience:"На кого именно должен быть рассчитан дизайн?",reviewAskGoal:"Что должно измениться после того, как аудитория увидит дизайн?",reviewAskDeliverables:"Какие итоговые файлы и форматы ждёт клиент?",reviewAskStyle:"Какие визуальные референсы или стили должны направлять работу?",reviewAskDeadline:"Когда клиенту нужны финальные материалы?",reviewAskConstraints:"Есть ли ограничения по бюджету, форматам, бренду или производству?",reviewAskClient:"Кто согласовывает работу и даёт обратную связь?",reviewAskTask:"Что именно нужно разработать и где будет использоваться результат?",reviewAskProject:"Как называется проект?",reviewPastDeadline:"Срок сдачи уже прошёл. Проверьте, правильно ли указана дата.",reviewAllGood:"Явных пропусков не обнаружено. Перед стартом всё равно подтвердите детали с клиентом.",
     generate:"Собрать бриф",formFootnote:"Перед копированием результат можно отредактировать.",
     previewEyebrow:"РЕЗУЛЬТАТ",previewTitle:"Ваш дизайн-бриф",draftTag:"ЧЕРНОВИК",
     emptyTitle:"Здесь появится ваш бриф.",emptyText:"Добавьте информацию о проекте и соберите первый структурированный бриф.",
@@ -58,6 +58,7 @@ const translations = {
 };
 
 const STORAGE_KEY = "sundiz-briefmate-projects-v1";
+const AI_ENDPOINT = window.BRIEFMATE_CONFIG?.aiEndpoint || "";\nconst AI_TOKEN_KEY = "sundiz-briefmate-private-token-v1";
 let language = localStorage.getItem("sundiz-briefmate-language") || "en";
 let projects = loadProjects();
 let activeProjectId = projects[0]?.id || null;
@@ -169,6 +170,77 @@ const reviewFields = [
   ["audience","reviewAskAudience"],["goal","reviewAskGoal"],["deliverables","reviewAskDeliverables"],
   ["style","reviewAskStyle"],["deadline","reviewAskDeadline"],["constraints","reviewAskConstraints"]
 ];
+function renderAIReview(analysis) {
+  assistantResult.replaceChildren();
+  const sections = [
+    ["summary", "aiSummary", false],
+    ["missing_fields", "aiMissing", true],
+    ["client_questions", "aiQuestions", true],
+    ["creative_directions", "aiDirections", true],
+    ["risks_and_conflicts", "aiRisks", true],
+    ["next_steps", "aiNext", true]
+  ];
+  sections.forEach(([key, labelKey, isList]) => {
+    const value = analysis?.[key];
+    if (!value || (Array.isArray(value) && !value.length)) return;
+    const heading = document.createElement("h4");
+    heading.textContent = t(labelKey);
+    assistantResult.append(heading);
+    if (isList) {
+      const list = document.createElement("ul");
+      value.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = String(item);
+        list.append(li);
+      });
+      assistantResult.append(list);
+    } else {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = String(value);
+      assistantResult.append(paragraph);
+    }
+  });
+}
+async function runAssistantReview() {
+  if (!AI_ENDPOINT) {
+    runLocalBriefReview();
+    return;
+  }
+  const token = localStorage.getItem(AI_TOKEN_KEY) || "";
+  if (!token) {
+    assistantResult.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "assistant-warning";
+    message.textContent = t("tokenMissing");
+    assistantResult.append(message);
+    document.querySelector("#ai-access-token")?.focus();
+    return;
+  }
+  analyzeButton.disabled = true;
+  assistantResult.replaceChildren();
+  const loading = document.createElement("p");
+  loading.textContent = t("aiLoading");
+  assistantResult.append(loading);
+  try {
+    const response = await fetch(AI_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ language, project: readForm() })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Request failed");
+    if (!result.analysis) throw new Error("Empty AI response");
+    renderAIReview(result.analysis);
+  } catch (error) {
+    assistantResult.replaceChildren();
+    const message = document.createElement("p");
+    message.className = "assistant-warning";
+    message.textContent = t("aiError");
+    assistantResult.append(message);
+  } finally {
+    analyzeButton.disabled = false;
+  }
+}
 function runLocalBriefReview() {
   const data = readForm();
   const missing = reviewFields.filter(([key]) => !String(data[key] || "").trim());
@@ -242,6 +314,11 @@ function applyLanguage() {
   });
   refreshProjectList();
   if (hasGeneratedBrief) renderBrief(readForm());
+  const connectionPanel = document.querySelector("#ai-connection");\n  if (connectionPanel) connectionPanel.hidden = !AI_ENDPOINT;\n  const assistantBadge = document.querySelector(".assistant-status");
+  if (assistantBadge) assistantBadge.textContent = AI_ENDPOINT ? t("aiAssistantBadge") : t("localAssistantBadge");
+  analyzeButton.textContent = AI_ENDPOINT ? t("aiAnalyzeBrief") : t("analyzeBrief");
+  const assistantPrivacy = document.querySelector("[data-i18n=\"assistantPrivacy\"]");
+  if (assistantPrivacy) assistantPrivacy.textContent = AI_ENDPOINT ? t("aiAssistantPrivacy") : t("assistantPrivacy");
   languageSelect.value = language;
 }
 form.addEventListener("input", () => {
@@ -275,7 +352,27 @@ deleteProjectButton.addEventListener("click", () => {
   persistProjects();
   loadActiveProject();
 });
-analyzeButton.addEventListener("click", runLocalBriefReview);
+const aiTokenInput = document.querySelector("#ai-access-token");
+const saveTokenButton = document.querySelector("#save-ai-token");
+const aiTokenStatus = document.querySelector("#ai-token-status");
+if (aiTokenInput && saveTokenButton) {
+  const savedToken = localStorage.getItem(AI_TOKEN_KEY) || "";
+  if (savedToken) {
+    aiTokenInput.value = savedToken;
+    aiTokenStatus.textContent = t("tokenSaved");
+  }
+  saveTokenButton.addEventListener("click", () => {
+    const value = aiTokenInput.value.trim();
+    if (value) {
+      localStorage.setItem(AI_TOKEN_KEY, value);
+      aiTokenStatus.textContent = t("tokenSaved");
+    } else {
+      localStorage.removeItem(AI_TOKEN_KEY);
+      aiTokenStatus.textContent = t("tokenNotSaved");
+    }
+  });
+}
+analyzeButton.addEventListener("click", runAssistantReview);
 copyButton.addEventListener("click", async () => {
   if (!currentMarkdown) return;
   try {

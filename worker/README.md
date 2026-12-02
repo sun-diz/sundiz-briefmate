@@ -4,7 +4,7 @@ This Worker is the planned server-side gateway between the GitHub Pages frontend
 
 ## Important status
 
-The frontend does not call this Worker yet. The current public app only includes a local, rule-based brief review. This Worker is an isolated backend foundation for the next integration step.
+The frontend integration is prepared on the `feature/openai-worker-gateway` branch. It stays in local-review mode until the public Worker URL is added to `config.js`. The private access token is entered in the UI and stored only in the current browser.
 
 ## Why the Worker exists
 
@@ -62,4 +62,4 @@ Content-Type: application/json
 }
 ```
 
-The endpoint returns a structured review with summary, missing fields, client questions, creative directions, risks and next steps.
+The endpoint returns a structured review with summary, missing fields, client questions, creative directions, risks and next steps. The browser sends the access token in the Authorization header; the OpenAI API key never leaves the Worker.
