@@ -33,6 +33,21 @@
       <div class="intro-note"><span class="status-dot"></span><span data-i18n="localNote">Your draft stays in this browser.</span></div>
     </section>
 
+    <section class="project-toolbar" aria-label="Project workspace">
+      <div class="project-toolbar-copy">
+        <p class="eyebrow" data-i18n="workspaceEyebrow">YOUR WORKSPACE</p>
+        <h2 data-i18n="workspaceTitle">Projects</h2>
+        <p data-i18n="workspaceHint">Your projects are saved in this browser.</p>
+      </div>
+      <div class="project-controls">
+        <label class="sr-only" for="project-list" data-i18n="projectListLabel">Saved projects</label>
+        <select id="project-list" class="project-select" aria-label="Saved projects"></select>
+        <button id="new-project" class="secondary-button" type="button" data-i18n="newProject">New project</button>
+        <button id="delete-project" class="text-button" type="button" data-i18n="deleteProject">Delete</button>
+      </div>
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="workspace" aria-label="Brief builder">
       <form id="brief-form" class="form-panel">
         <div class="panel-heading">
