@@ -9,3 +9,86 @@
 .save-status{grid-column:1/-1;min-height:14px;margin:0;color:#9bc9a9;font-size:10px}.save-status.save-error{color:#e49a9a}
 @media(max-width:850px){.project-toolbar{grid-template-columns:1fr}.project-controls{justify-content:flex-start}.project-select{flex:1;min-width:150px}}
 @media(max-width:520px){.project-toolbar{padding:18px}.project-controls{display:grid;grid-template-columns:1fr 1fr}.project-select{grid-column:1/-1;max-width:none}.project-controls .secondary-button{width:100%}.text-button{text-align:center}}
+
+
+/* SUNDIZ Briefmate — polished project toolbar */
+.project-toolbar{
+  grid-template-columns:minmax(0,1fr) auto !important;
+  gap:20px !important;
+  padding:22px 26px !important;
+}
+.project-controls{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:10px !important;
+  min-width:0;
+}
+.project-controls #project-list{
+  display:block !important;
+  width:230px !important;
+  min-width:190px !important;
+  max-width:260px !important;
+  min-height:44px !important;
+  padding:0 38px 0 14px !important;
+  border:1px solid #514252 !important;
+  border-radius:10px !important;
+  background:#17151b !important;
+  color:var(--text) !important;
+  font:inherit !important;
+  font-size:12px !important;
+  line-height:1.2 !important;
+  appearance:auto;
+}
+.project-controls #new-project,
+.project-controls #delete-project{
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:44px !important;
+  margin:0 !important;
+  padding:0 17px !important;
+  border-radius:10px !important;
+  font:inherit !important;
+  font-size:12px !important;
+  font-weight:650 !important;
+  white-space:nowrap !important;
+  cursor:pointer !important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease !important;
+}
+.project-controls #new-project{
+  border:1px solid #d9a8d7 !important;
+  background:#d9a8d7 !important;
+  color:#211821 !important;
+}
+.project-controls #new-project:hover{
+  background:#e6bde2 !important;
+  border-color:#e6bde2 !important;
+  transform:translateY(-1px);
+}
+.project-controls #delete-project{
+  border:1px solid #514252 !important;
+  background:#211e25 !important;
+  color:#c9b8c9 !important;
+}
+.project-controls #delete-project:hover:not(:disabled){
+  border-color:#a66b83 !important;
+  background:#30232d !important;
+  color:#f0c2d5 !important;
+}
+.project-controls #delete-project:disabled{
+  opacity:.4 !important;
+  cursor:not-allowed !important;
+}
+@media(max-width:850px){
+  .project-toolbar{grid-template-columns:1fr !important}
+  .project-controls{justify-content:flex-start !important;flex-wrap:wrap !important}
+}
+@media(max-width:520px){
+  .project-toolbar{padding:18px !important}
+  .project-controls{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
+  .project-controls #project-list{grid-column:1/-1;width:100% !important;max-width:none !important}
+  .project-controls #new-project,.project-controls #delete-project{width:100% !important}
+}
