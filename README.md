@@ -6,7 +6,7 @@ SUNDIZ Briefmate is being developed by SUNDIZ to help independent designers and 
 
 ## Current release
 
-**0.4.0 — Designer assistant foundation (in development).** The workspace now includes a local, rule-based brief review. It does not call an AI model. A separate Cloudflare Worker scaffold is provided for a future secured OpenAI integration.
+**0.5.0 — OpenAI gateway preparation (in development).** The frontend can call a separately deployed Cloudflare Worker for AI brief review. The Worker keeps the OpenAI API key server-side. The endpoint is not ready for public use until deployment, origin configuration, authentication and rate limiting are completed.
 
 **0.3.0 — Workspace prototype.** This release adds a browser-based multi-project workspace. Projects are stored locally in the user's browser using localStorage. The brief builder remains rule-based and does not call an AI model yet.
 
@@ -54,8 +54,11 @@ The current prototype stores project data in localStorage in the browser on the 
 - [x] Multi-project local workspace
 - [ ] Export briefs to PDF and JSON
 - [x] Add first local brief review (rule-based, no AI/API required)
-- [x] Prepare a secured Cloudflare Worker gateway scaffold
-- [ ] Connect the frontend to the Worker after private deployment and API billing are available
+- [x] Prepare a Cloudflare Worker gateway and frontend integration point
+- [ ] Create a Cloudflare account and deploy the Worker
+- [ ] Add `OPENAI_API_KEY` as a Cloudflare secret and configure allowed origins
+- [ ] Add authentication and rate limiting before enabling public access
+- [ ] Test AI brief review with non-confidential sample projects
 - [ ] Add user-controlled API key or supported billing configuration
 - [ ] Add image/reference analysis
 - [ ] Test with independent graphic designers
@@ -63,7 +66,7 @@ The current prototype stores project data in localStorage in the browser on the 
 
 ## AI integration status
 
-No OpenAI API call is made in this release. The AI assistant is a planned feature. A future integration must keep secret API credentials on a server and must clearly explain which data is sent to the model provider.
+The frontend AI review is prepared but remains in local-review mode until `config.js` contains the deployed Worker endpoint. The Worker accepts `POST /api/assistant` and uses the OpenAI Responses API. Set `OPENAI_API_KEY` as a Cloudflare Worker secret; never put it in `config.js`, frontend code, GitHub, or a public issue. Before public launch, add real user authentication and rate limiting: CORS/origin checks alone are not access control. AI requests send the entered project brief to OpenAI; do not submit confidential client information during testing.
 
 ## Contributing
 
