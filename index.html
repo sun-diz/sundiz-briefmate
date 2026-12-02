@@ -28,9 +28,24 @@
   <main class="layout">
     <section class="intro">
       <p class="eyebrow" data-i18n="eyebrow">A CLEAR START FOR EVERY PROJECT</p>
-      <h1 data-i18n="headline">Good design starts<br><span>with a clear brief.</span></h1>
+      <h1 data-i18n-html="headline">Good design starts<br><span>with a clear brief.</span></h1>
       <p class="intro-copy" data-i18n="intro">Turn a client's raw idea into a structured, practical design brief. Fill in what you know — refine the rest together.</p>
       <div class="intro-note"><span class="status-dot"></span><span data-i18n="localNote">Your draft stays in this browser.</span></div>
+    </section>
+
+    <section class="project-toolbar" aria-label="Project workspace">
+      <div class="project-toolbar-copy">
+        <p class="eyebrow" data-i18n="workspaceEyebrow">YOUR WORKSPACE</p>
+        <h2 data-i18n="workspaceTitle">Projects</h2>
+        <p data-i18n="workspaceHint">Your projects are saved in this browser.</p>
+      </div>
+      <div class="project-controls">
+        <label class="sr-only" for="project-list" data-i18n="projectListLabel">Saved projects</label>
+        <select id="project-list" class="project-select" aria-label="Saved projects"></select>
+        <button id="new-project" class="secondary-button" type="button" data-i18n="newProject">New project</button>
+        <button id="delete-project" class="text-button" type="button" data-i18n="deleteProject">Delete</button>
+      </div>
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
     </section>
 
     <section class="workspace" aria-label="Brief builder">
