@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SUNDIZ Briefmate — an open-source bilingual brief builder for graphic designers.">
+  <meta name="theme-color" content="#111114">
+  <title>SUNDIZ Briefmate — Design brief builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SUNDIZ Briefmate home">
+      <span class="brand-mark">S</span>
+      <span>SUNDIZ <span class="muted">/</span> BRIEFMATE</span>
+    </a>
+    <div class="top-actions">
+      <span class="open-source">OPEN SOURCE</span>
+      <label class="sr-only" for="language">Language</label>
+      <select id="language" class="language-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">A CLEAR START FOR EVERY PROJECT</p>
+      <h1 data-i18n="headline">Good design starts<br><span>with a clear brief.</span></h1>
+      <p class="intro-copy" data-i18n="intro">Turn a client's raw idea into a structured, practical design brief. Fill in what you know — refine the rest together.</p>
+      <div class="intro-note"><span class="status-dot"></span><span data-i18n="localNote">Your draft stays in this browser.</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Brief builder">
+      <form id="brief-form" class="form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow" data-i18n="step">BRIEF BUILDER / 01</p>
+            <h2 data-i18n="formTitle">Project details</h2>
+          </div>
+          <span class="step-count">01 — 08</span>
+        </div>
+
+        <div class="field">
+          <label for="project" data-i18n="projectLabel">Project name</label>
+          <input id="project" name="project" placeholder="e.g. Summer campaign" data-i18n-placeholder="projectPlaceholder">
+        </div>
+        <div class="field">
+          <label for="client" data-i18n="clientLabel">Client / brand</label>
+          <input id="client" name="client" placeholder="Who is this for?" data-i18n-placeholder="clientPlaceholder">
+        </div>
+        <div class="field">
+          <label for="task" data-i18n="taskLabel">What needs to be designed?</label>
+          <textarea id="task" name="task" rows="3" placeholder="Describe the request in your own words..." data-i18n-placeholder="taskPlaceholder"></textarea>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="audience" data-i18n="audienceLabel">Target audience</label>
+            <input id="audience" name="audience" placeholder="Who should notice it?" data-i18n-placeholder="audiencePlaceholder">
+          </div>
+          <div class="field">
+            <label for="goal" data-i18n="goalLabel">Main goal</label>
+            <input id="goal" name="goal" placeholder="What should it achieve?" data-i18n-placeholder="goalPlaceholder">
+          </div>
+        </div>
+        <div class="field">
+          <label for="deliverables" data-i18n="deliverablesLabel">Deliverables</label>
+          <input id="deliverables" name="deliverables" placeholder="Logo, packaging, social posts..." data-i18n-placeholder="deliverablesPlaceholder">
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="style" data-i18n="styleLabel">Style / references</label>
+            <input id="style" name="style" placeholder="Minimal, bold, editorial..." data-i18n-placeholder="stylePlaceholder">
+          </div>
+          <div class="field">
+            <label for="deadline" data-i18n="deadlineLabel">Deadline</label>
+            <input id="deadline" name="deadline" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="constraints" data-i18n="constraintsLabel">Constraints / must-haves</label>
+          <textarea id="constraints" name="constraints" rows="2" placeholder="Budget, formats, brand rules, things to avoid..." data-i18n-placeholder="constraintsPlaceholder"></textarea>
+        </div>
+        <button class="primary-button" type="submit"><span data-i18n="generate">Build my brief</span><span aria-hidden="true">↗</span></button>
+        <p class="form-footnote" data-i18n="formFootnote">You can edit the result before copying it.</p>
+      </form>
+
+      <section class="preview-panel" aria-live="polite">
+        <div class="preview-top">
+          <div>
+            <p class="eyebrow" data-i18n="previewEyebrow">LIVE OUTPUT</p>
+            <h2 data-i18n="previewTitle">Your design brief</h2>
+          </div>
+          <span class="draft-tag" data-i18n="draftTag">DRAFT</span>
+        </div>
+        <div id="brief-output" class="brief-output">
+          <div class="empty-state">
+            <div class="empty-symbol">✳</div>
+            <h3 data-i18n="emptyTitle">Your brief will appear here.</h3>
+            <p data-i18n="emptyText">Add the project details and build your first structured brief.</p>
+          </div>
+        </div>
+        <div class="preview-actions">
+          <button id="copy-button" class="secondary-button" type="button" disabled data-i18n="copy">Copy as Markdown</button>
+          <span id="copy-status" class="copy-status" role="status"></span>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">◈</span> <span data-i18n="privacy">No server. No API key. Your input stays on your device.</span></p>
+      </section>
+    </section>
+    <footer><span>© SUNDIZ — BRIEFMATE</span><span data-i18n="footer">An open-source experiment for better creative collaboration.</span></footer>
+  </main>
+</body>
+</html>
