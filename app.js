@@ -18,6 +18,7 @@ const translations = {
     styleLabel:"Style / references",stylePlaceholder:"Minimal, bold, editorial...",
     deadlineLabel:"Deadline",constraintsLabel:"Constraints / must-haves",
     constraintsPlaceholder:"Budget, formats, brand rules, things to avoid...",
+    assistantEyebrow:"DESIGN ASSISTANT / 01",assistantTitle:"Brief review",assistantIntro:"Check your project brief before moving into design.",localAssistantBadge:"LOCAL CHECK · NO AI",analyzeBrief:"Review my brief",assistantPrivacy:"This first review runs in your browser. No project data is sent anywhere.",assistantEmpty:"Your review and next-step suggestions will appear here.",reviewComplete:"Review complete",reviewMissing:"Information to clarify",reviewReady:"Your brief contains the main project details. You can move on to concept development.",reviewStart:"Add at least a project name and a description of the task to get a useful review.",reviewNext:"Suggested next steps",reviewAskAudience:"Who exactly should this design reach?",reviewAskGoal:"What should change after the audience sees the design?",reviewAskDeliverables:"Which final files and formats does the client expect?",reviewAskStyle:"Which visual references or styles should guide the work?",reviewAskDeadline:"When does the client need the final files?",reviewAskConstraints:"Are there budget, format, brand or production restrictions?",reviewAskClient:"Who approves the work and provides feedback?",reviewAskTask:"What exactly needs to be designed, and where will it be used?",reviewAskProject:"What is the project called?",reviewPastDeadline:"The deadline is in the past. Confirm whether it is correct.",reviewAllGood:"No obvious missing fields were found. Confirm the details with the client before starting.",
     generate:"Build my brief",formFootnote:"You can edit the result before copying it.",
     previewEyebrow:"LIVE OUTPUT",previewTitle:"Your design brief",draftTag:"DRAFT",
     emptyTitle:"Your brief will appear here.",emptyText:"Add the project details and build your first structured brief.",
@@ -45,6 +46,7 @@ const translations = {
     styleLabel:"Стиль / референсы",stylePlaceholder:"Минимализм, яркий стиль, журнальная эстетика...",
     deadlineLabel:"Срок сдачи",constraintsLabel:"Ограничения и обязательные требования",
     constraintsPlaceholder:"Бюджет, форматы, правила бренда, чего избегать...",
+    assistantEyebrow:"ПОМОЩНИК ДИЗАЙНЕРА / 01",assistantTitle:"Проверка брифа",assistantIntro:"Проверьте вводные проекта перед началом дизайна.",localAssistantBadge:"ЛОКАЛЬНАЯ ПРОВЕРКА · БЕЗ ИИ",analyzeBrief:"Проверить бриф",assistantPrivacy:"Первая проверка работает прямо в браузере. Данные проекта никуда не отправляются.",assistantEmpty:"Здесь появятся результаты проверки и следующие шаги.",reviewComplete:"Проверка завершена",reviewMissing:"Что нужно уточнить",reviewReady:"В брифе есть основные данные проекта. Можно переходить к разработке концепции.",reviewStart:"Добавьте хотя бы название проекта и описание задачи, чтобы получить полезную проверку.",reviewNext:"Рекомендуемые следующие шаги",reviewAskAudience:"На кого именно должен быть рассчитан дизайн?",reviewAskGoal:"Что должно измениться после того, как аудитория увидит дизайн?",reviewAskDeliverables:"Какие итоговые файлы и форматы ждёт клиент?",reviewAskStyle:"Какие визуальные референсы или стили должны направлять работу?",reviewAskDeadline:"Когда клиенту нужны финальные материалы?",reviewAskConstraints:"Есть ли ограничения по бюджету, форматам, бренду или производству?",reviewAskClient:"Кто согласовывает работу и даёт обратную связь?",reviewAskTask:"Что именно нужно разработать и где будет использоваться результат?",reviewAskProject:"Как называется проект?",reviewPastDeadline:"Срок сдачи уже прошёл. Проверьте, правильно ли указана дата.",reviewAllGood:"Явных пропусков не обнаружено. Перед стартом всё равно подтвердите детали с клиентом.",
     generate:"Собрать бриф",formFootnote:"Перед копированием результат можно отредактировать.",
     previewEyebrow:"РЕЗУЛЬТАТ",previewTitle:"Ваш дизайн-бриф",draftTag:"ЧЕРНОВИК",
     emptyTitle:"Здесь появится ваш бриф.",emptyText:"Добавьте информацию о проекте и соберите первый структурированный бриф.",
@@ -71,6 +73,8 @@ const projectList = document.querySelector("#project-list");
 const newProjectButton = document.querySelector("#new-project");
 const deleteProjectButton = document.querySelector("#delete-project");
 const saveStatus = document.querySelector("#save-status");
+const analyzeButton = document.querySelector("#analyze-brief");
+const assistantResult = document.querySelector("#assistant-result");
 
 function t(key) {
   return key.split(".").reduce((value, part) => value && value[part], translations[language]);
@@ -160,6 +164,50 @@ function showEmptyPreview() {
   copyStatus.textContent = "";
   hasGeneratedBrief = false;
 }
+const reviewFields = [
+  ["project","reviewAskProject"],["client","reviewAskClient"],["task","reviewAskTask"],
+  ["audience","reviewAskAudience"],["goal","reviewAskGoal"],["deliverables","reviewAskDeliverables"],
+  ["style","reviewAskStyle"],["deadline","reviewAskDeadline"],["constraints","reviewAskConstraints"]
+];
+function runLocalBriefReview() {
+  const data = readForm();
+  const missing = reviewFields.filter(([key]) => !String(data[key] || "").trim());
+  const hasCore = Boolean(String(data.project || "").trim() && String(data.task || "").trim());
+  assistantResult.replaceChildren();
+  const heading = document.createElement("h3");
+  heading.textContent = t("reviewComplete");
+  assistantResult.append(heading);
+  const intro = document.createElement("p");
+  intro.textContent = hasCore ? t("reviewReady") : t("reviewStart");
+  assistantResult.append(intro);
+  if (missing.length) {
+    const sub = document.createElement("h4");
+    sub.textContent = t("reviewMissing");
+    assistantResult.append(sub);
+    const list = document.createElement("ul");
+    missing.forEach(([,questionKey]) => {
+      const item = document.createElement("li");
+      item.textContent = t(questionKey);
+      list.append(item);
+    });
+    assistantResult.append(list);
+  }
+  if (data.deadline) {
+    const deadline = new Date(data.deadline + "T23:59:59");
+    if (!Number.isNaN(deadline.getTime()) && deadline < new Date()) {
+      const warning = document.createElement("p");
+      warning.className = "assistant-warning";
+      warning.textContent = t("reviewPastDeadline");
+      assistantResult.append(warning);
+    }
+  }
+  const nextHeading = document.createElement("h4");
+  nextHeading.textContent = t("reviewNext");
+  assistantResult.append(nextHeading);
+  const next = document.createElement("p");
+  next.textContent = missing.length ? t("reviewAskTask") : t("reviewAllGood");
+  assistantResult.append(next);
+}
 function saveActiveProject() {
   const project = activeProject();
   if (!project) return;
@@ -227,6 +275,7 @@ deleteProjectButton.addEventListener("click", () => {
   persistProjects();
   loadActiveProject();
 });
+analyzeButton.addEventListener("click", runLocalBriefReview);
 copyButton.addEventListener("click", async () => {
   if (!currentMarkdown) return;
   try {

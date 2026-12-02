@@ -1,0 +1,7 @@
+name = "sundiz-briefmate-api"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+
+[vars]
+ALLOWED_ORIGIN = "https://sun-diz.github.io"
+OPENAI_MODEL = "gpt-6.2-astra"
