@@ -116,3 +116,12 @@
 .assistant-result .assistant-warning{padding:10px 12px;border-left:2px solid #d5a16e;background:#2a211c;color:#edc39a}
 .assistant-placeholder{color:var(--muted)!important}
 @media(max-width:600px){.assistant-heading{flex-direction:column}.assistant-actions{align-items:flex-start;flex-direction:column}}
+
+.ai-connection{margin-top:20px;padding:16px;border:1px solid #49404d;border-radius:12px;background:#151319}
+.ai-connection[hidden]{display:none}
+.ai-connection label{display:block;margin-bottom:9px;color:#d4d0d8;font-size:12px;font-weight:650}
+.ai-token-row{display:flex;gap:10px;align-items:center}
+.ai-token-row input{min-width:0;flex:1;background:#121216;border:1px solid #45404b;border-radius:9px;padding:12px;color:var(--text);font:inherit;font-size:12px}
+.ai-token-row .secondary-button{margin:0;white-space:nowrap}
+.ai-token-status{margin:9px 0 0;color:var(--muted);font-size:10px}
+@media(max-width:520px){.ai-token-row{align-items:stretch;flex-direction:column}.ai-token-row .secondary-button{width:100%}}
