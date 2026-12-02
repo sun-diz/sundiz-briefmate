@@ -134,6 +134,14 @@
         </div>
         <span class="assistant-status" data-i18n="localAssistantBadge">LOCAL CHECK · NO AI</span>
       </div>
+      <div id="ai-connection" class="ai-connection" hidden>
+        <label for="ai-access-token" data-i18n="aiTokenLabel">Private assistant access token</label>
+        <div class="ai-token-row">
+          <input id="ai-access-token" type="password" autocomplete="off" placeholder="Paste your private access token">
+          <button id="save-ai-token" class="secondary-button" type="button" data-i18n="saveToken">Save token</button>
+        </div>
+        <p id="ai-token-status" class="ai-token-status" role="status" aria-live="polite" data-i18n="tokenNotSaved">Token is stored only in this browser.</p>
+      </div>
       <div class="assistant-actions">
         <button id="analyze-brief" class="secondary-button" type="button" data-i18n="analyzeBrief">Review my brief</button>
         <p data-i18n="assistantPrivacy">This first review runs in your browser. No project data is sent anywhere.</p>
