@@ -6,6 +6,8 @@ SUNDIZ Briefmate is being developed by SUNDIZ to help independent designers and 
 
 ## Current release
 
+**0.4.0 — Designer assistant foundation (in development).** The workspace now includes a local, rule-based brief review. It does not call an AI model. A separate Cloudflare Worker scaffold is provided for a future secured OpenAI integration.
+
 **0.3.0 — Workspace prototype.** This release adds a browser-based multi-project workspace. Projects are stored locally in the user's browser using localStorage. The brief builder remains rule-based and does not call an AI model yet.
 
 ### What's included
@@ -51,7 +53,9 @@ The current prototype stores project data in localStorage in the browser on the 
 - [x] Bilingual brief builder
 - [x] Multi-project local workspace
 - [ ] Export briefs to PDF and JSON
-- [ ] Add optional AI assistant through a secure backend
+- [x] Add first local brief review (rule-based, no AI/API required)
+- [x] Prepare a secured Cloudflare Worker gateway scaffold
+- [ ] Connect the frontend to the Worker after private deployment and API billing are available
 - [ ] Add user-controlled API key or supported billing configuration
 - [ ] Add image/reference analysis
 - [ ] Test with independent graphic designers
